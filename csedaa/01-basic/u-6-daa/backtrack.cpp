@@ -104,3 +104,25 @@ Algorithm:
 
 */
 
+void printHamiltonianCycle(vector<vector<int>>& graph, vector<int>& path, int pos,
+     vector<bool>& visited) {
+    int V = graph.size();
+    if (pos == V) {
+        if (graph[path[pos - 1]][path[0]] == 1) {
+            for (int i = 0; i < V; i++) {
+                cout << path[i] << " ";
+            }
+            cout << path[0] << endl; // Print the starting vertex to complete the cycle
+        }
+        return;
+    }
+
+    for (int v = 1; v < V; v++) {
+        if (graph[path[pos - 1]][v] == 1 && !visited[v]) {
+            path[pos] = v;
+            visited[v] = true;
+            printHamiltonianCycle(graph, path, pos + 1, visited);
+            visited[v] = false; // Backtrack
+        }
+    }
+}
